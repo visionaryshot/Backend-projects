@@ -5,9 +5,15 @@ import dtos.response.VehicleResponse;
 import services.VehicleService;
 
 public class VehicleController {
-}
-    private VehicleService vehicleService;
+    VehicleService vehicleService;
 
-    public VehicleResponse Vehicle(VehicleRequest registerVehicleRequest) {
-        return vehicleService.registerVehicle(registerVehicleRequest);
+    public VehicleResponse registerVehicle(VehicleRequest request) {
+        return vehicleService.registerVehicle(request);
     }
+
+    public VehicleResponse findVehicleById(int id) {
+        return vehicleService.findVehicleById(id);
+    }
+
+
+}

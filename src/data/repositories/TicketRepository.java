@@ -15,5 +15,3 @@ public interface TicketRepository {
     long count();
 }
 
-
-

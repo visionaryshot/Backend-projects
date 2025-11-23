@@ -11,17 +11,11 @@ public class Vehicle {
     private Year year;
     private String colour;
     private String plateNumber;
-    private Owner ownner;
+    private Owner owner;
     private List<Ticket> tickets = new ArrayList<>();
     private String chassisNumber;
 
-    public Vehicle() {
-        this.id = 0;
-        this.name = null;
-        this.model = null;
-        this.colour = null;
-        this.tickets = new ArrayList<>();
-    }
+
 
     public int getId() {
         return id;
@@ -71,12 +65,12 @@ public class Vehicle {
         this.plateNumber = plateNumber;
     }
 
-    public Owner getOwnner() {
-        return ownner;
+    public Owner getOwner() {
+        return owner;
     }
 
-    public void setOwnner(Owner ownner) {
-        this.ownner = ownner;
+    public void setOwner(Owner owner) {
+        this.owner = owner;
     }
 
     public List<Ticket> getTickets() {

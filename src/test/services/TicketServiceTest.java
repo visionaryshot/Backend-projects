@@ -2,7 +2,7 @@
 package test.services;
 
 import data.models.Gender;
-import data.models.Offense;
+import data.models.offence;
 import data.repositories.*;
 import dtos.request.OfficerRequest;
 import dtos.request.TicketRequest;
@@ -11,7 +11,6 @@ import dtos.response.OfficerResponse;
 import dtos.response.TicketResponse;
 import dtos.response.VehicleResponse;
 import exceptions.InvalidTicketException;
-import exceptions.OfficerNotFoundException;
 import exceptions.TicketNotFoundException;
 import exceptions.VehicleNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
@@ -48,7 +47,7 @@ class TicketServiceTest {
         VehicleResponse vehicle = vehicleService.registerVehicle(new VehicleRequest("Toyota", "Camry", Year.of(2020), "Blue", "ABC-1234", "CH12345"));
         OfficerResponse officer = officerService.registerOfficer(new OfficerRequest("Officer John", Gender.MALE));
 
-        TicketRequest request = new TicketRequest(vehicle.getId(), officer.getId(), Offense.SPEEDING, LocalDateTime.now());
+        TicketRequest request = new TicketRequest(vehicle.getId(), officer.getId(), offence.SPEEDING, LocalDateTime.now());
         TicketResponse response = ticketService.issueTicket(request);
 
         assertEquals(1, response.getId());
@@ -56,7 +55,7 @@ class TicketServiceTest {
         assertEquals("ABC-1234", response.getVehiclePlateNumber());
         assertEquals(officer.getId(), response.getOfficerId());
         assertEquals("Officer John", response.getOfficerName());
-        assertEquals(Offense.SPEEDING, response.getOffense());
+        assertEquals(offence.SPEEDING, response.getOffense());
     }
 
     @Test
@@ -64,8 +63,8 @@ class TicketServiceTest {
         VehicleResponse vehicle = vehicleService.registerVehicle(new VehicleRequest("Toyota", "Camry", Year.of(2020), "Blue", "ABC-1234", "CH12345"));
         OfficerResponse officer = officerService.registerOfficer(new OfficerRequest("Officer John", Gender.MALE));
 
-        ticketService.issueTicket(new TicketRequest(vehicle.getId(), officer.getId(), Offense.SPEEDING, LocalDateTime.now()));
-        ticketService.issueTicket(new TicketRequest(vehicle.getId(), officer.getId(), Offense.NO_SEATBELT, LocalDateTime.now()));
+        ticketService.issueTicket(new TicketRequest(vehicle.getId(), officer.getId(), offence.SPEEDING, LocalDateTime.now()));
+        ticketService.issueTicket(new TicketRequest(vehicle.getId(), officer.getId(), offence.NO_SEATBELT, LocalDateTime.now()));
 
         assertEquals(2, ticketService.getTicketCount());
     }
@@ -73,7 +72,7 @@ class TicketServiceTest {
     @Test
     void issueTicketWithInvalidVehicleIdAndThrowsExceptionTest() {
         OfficerResponse officer = officerService.registerOfficer(new OfficerRequest("Officer John", Gender.MALE));
-        TicketRequest request = new TicketRequest(999, officer.getId(), Offense.SPEEDING, LocalDateTime.now());
+        TicketRequest request = new TicketRequest(999, officer.getId(), offence.SPEEDING, LocalDateTime.now());
 
         assertThrows(VehicleNotFoundException.class, () -> ticketService.issueTicket(request));
     }
@@ -83,7 +82,7 @@ class TicketServiceTest {
     @Test
     void issueTicketWithZeroVehicleIdAndThrowsExceptionTest() {
         OfficerResponse officer = officerService.registerOfficer(new OfficerRequest("Officer John", Gender.MALE));
-        TicketRequest request = new TicketRequest(0, officer.getId(), Offense.SPEEDING, LocalDateTime.now());
+        TicketRequest request = new TicketRequest(0, officer.getId(), offence.SPEEDING, LocalDateTime.now());
 
         assertThrows(InvalidTicketException.class, () -> ticketService.issueTicket(request));
     }
@@ -101,13 +100,13 @@ class TicketServiceTest {
     void findTicketByIdAndReturnsCorrectTicketTest() {
         VehicleResponse vehicle = vehicleService.registerVehicle(new VehicleRequest("Toyota", "Camry", Year.of(2020), "Blue", "ABC-1234", "CH12345"));
         OfficerResponse officer = officerService.registerOfficer(new OfficerRequest("Officer John", Gender.MALE));
-        TicketRequest request = new TicketRequest(vehicle.getId(), officer.getId(), Offense.SPEEDING, LocalDateTime.now());
+        TicketRequest request = new TicketRequest(vehicle.getId(), officer.getId(), offence.SPEEDING, LocalDateTime.now());
         TicketResponse issued = ticketService.issueTicket(request);
 
         TicketResponse found = ticketService.findTicketById(issued.getId());
 
         assertEquals(issued.getId(), found.getId());
-        assertEquals(Offense.SPEEDING, found.getOffense());
+        assertEquals(offence.SPEEDING, found.getOffense());
     }
 
     @Test
@@ -119,21 +118,21 @@ class TicketServiceTest {
     void updateTicketAndChangesTicketDetailsTest() {
         VehicleResponse vehicle = vehicleService.registerVehicle(new VehicleRequest("Toyota", "Camry", Year.of(2020), "Blue", "ABC-1234", "CH12345"));
         OfficerResponse officer = officerService.registerOfficer(new OfficerRequest("Officer John", Gender.MALE));
-        TicketRequest issueRequest = new TicketRequest(vehicle.getId(), officer.getId(), Offense.SPEEDING, LocalDateTime.now());
+        TicketRequest issueRequest = new TicketRequest(vehicle.getId(), officer.getId(), offence.SPEEDING, LocalDateTime.now());
         TicketResponse issued = ticketService.issueTicket(issueRequest);
 
-        TicketRequest updateRequest = new TicketRequest(vehicle.getId(), officer.getId(), Offense.DRINK_DRIVING, LocalDateTime.now());
+        TicketRequest updateRequest = new TicketRequest(vehicle.getId(), officer.getId(), offence.DRINK_DRIVING, LocalDateTime.now());
         TicketResponse updated = ticketService.updateTicket(issued.getId(), updateRequest);
 
         assertEquals(issued.getId(), updated.getId());
-        assertEquals(Offense.DRINK_DRIVING, updated.getOffense());
+        assertEquals(offence.DRINK_DRIVING, updated.getOffense());
     }
 
     @Test
     void updateTicketWithInvalidIdAndThrowsExceptionTest() {
         VehicleResponse vehicle = vehicleService.registerVehicle(new VehicleRequest("Toyota", "Camry", Year.of(2020), "Blue", "ABC-1234", "CH12345"));
         OfficerResponse officer = officerService.registerOfficer(new OfficerRequest("Officer John", Gender.MALE));
-        TicketRequest request = new TicketRequest(vehicle.getId(), officer.getId(), Offense.SPEEDING, LocalDateTime.now());
+        TicketRequest request = new TicketRequest(vehicle.getId(), officer.getId(), offence.SPEEDING, LocalDateTime.now());
 
         assertThrows(TicketNotFoundException.class, () -> ticketService.updateTicket(999, request));
     }
@@ -142,7 +141,7 @@ class TicketServiceTest {
     void deleteTicketAndRemovesTicketTest() {
         VehicleResponse vehicle = vehicleService.registerVehicle(new VehicleRequest("Toyota", "Camry", Year.of(2020), "Blue", "ABC-1234", "CH12345"));
         OfficerResponse officer = officerService.registerOfficer(new OfficerRequest("Officer John", Gender.MALE));
-        TicketResponse issued = ticketService.issueTicket(new TicketRequest(vehicle.getId(), officer.getId(), Offense.SPEEDING, LocalDateTime.now()));
+        TicketResponse issued = ticketService.issueTicket(new TicketRequest(vehicle.getId(), officer.getId(), offence.SPEEDING, LocalDateTime.now()));
 
         ticketService.deleteTicket(issued.getId());
 
@@ -160,8 +159,8 @@ class TicketServiceTest {
         VehicleResponse vehicle = vehicleService.registerVehicle(new VehicleRequest("Toyota", "Camry", Year.of(2020), "Blue", "ABC-1234", "CH12345"));
         OfficerResponse officer = officerService.registerOfficer(new OfficerRequest("Officer John", Gender.MALE));
 
-        ticketService.issueTicket(new TicketRequest(vehicle.getId(), officer.getId(), Offense.SPEEDING, LocalDateTime.now()));
-        ticketService.issueTicket(new TicketRequest(vehicle.getId(), officer.getId(), Offense.NO_SEATBELT, LocalDateTime.now()));
+        ticketService.issueTicket(new TicketRequest(vehicle.getId(), officer.getId(), offence.SPEEDING, LocalDateTime.now()));
+        ticketService.issueTicket(new TicketRequest(vehicle.getId(), officer.getId(), offence.NO_SEATBELT, LocalDateTime.now()));
 
         List<TicketResponse> tickets = ticketService.getAllTickets();
 
@@ -181,10 +180,10 @@ class TicketServiceTest {
         VehicleResponse vehicle = vehicleService.registerVehicle(new VehicleRequest("Toyota", "Camry", Year.of(2020), "Blue", "ABC-1234", "CH12345"));
         OfficerResponse officer = officerService.registerOfficer(new OfficerRequest("Officer John", Gender.MALE));
 
-        ticketService.issueTicket(new TicketRequest(vehicle.getId(), officer.getId(), Offense.SPEEDING, LocalDateTime.now()));
+        ticketService.issueTicket(new TicketRequest(vehicle.getId(), officer.getId(), offence.SPEEDING, LocalDateTime.now()));
         assertEquals(1, ticketService.getTicketCount());
 
-        ticketService.issueTicket(new TicketRequest(vehicle.getId(), officer.getId(), Offense.NO_SEATBELT, LocalDateTime.now()));
+        ticketService.issueTicket(new TicketRequest(vehicle.getId(), officer.getId(), offence.NO_SEATBELT, LocalDateTime.now()));
         assertEquals(2, ticketService.getTicketCount());
     }
 }

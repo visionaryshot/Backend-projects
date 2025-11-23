@@ -2,7 +2,7 @@
 package test.data.repositories;
 
 import data.models.Ticket;
-import data.models.Offense;
+import data.models.offence;
 import data.repositories.TicketRepository;
 import data.repositories.Tickets;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,15 +30,15 @@ class TicketRepositoryTest {
     @Test
     void saveTicket_countIsOneTest() {
         assertEquals(0, ticketRepository.count());
-        Ticket ticket = new Ticket(0, null, null, Offense.SPEEDING, LocalDateTime.now());
+        Ticket ticket = new Ticket(0, null, null, offence.SPEEDING, LocalDateTime.now());
         ticketRepository.save(ticket);
         assertEquals(1, ticketRepository.count());
     }
 
     @Test
     void saveTwoTickets_countIsTwoTest() {
-        Ticket ticket1 = new Ticket(0, null, null, Offense.SPEEDING, LocalDateTime.now());
-        Ticket ticket2 = new Ticket(0, null, null, Offense.NO_SEATBELT, LocalDateTime.now());
+        Ticket ticket1 = new Ticket(0, null, null, offence.SPEEDING, LocalDateTime.now());
+        Ticket ticket2 = new Ticket(0, null, null, offence.NO_SEATBELT, LocalDateTime.now());
         ticketRepository.save(ticket1);
         ticketRepository.save(ticket2);
         assertEquals(2, ticketRepository.count());
@@ -46,8 +46,8 @@ class TicketRepositoryTest {
 
     @Test
     void saveTwoTickets_updateSecondTicket_countIsStillTwoTest() {
-        Ticket ticket1 = new Ticket(0, null, null, Offense.SPEEDING, LocalDateTime.now());
-        Ticket ticket2 = new Ticket(0, null, null, Offense.NO_SEATBELT, LocalDateTime.now());
+        Ticket ticket1 = new Ticket(0, null, null, offence.SPEEDING, LocalDateTime.now());
+        Ticket ticket2 = new Ticket(0, null, null, offence.NO_SEATBELT, LocalDateTime.now());
 
         ticketRepository.save(ticket1);
         ticketRepository.save(ticket2);
@@ -59,8 +59,8 @@ class TicketRepositoryTest {
 
     @Test
     void saveTwoTickets_findByIdWorksTest() {
-        Ticket ticket1 = new Ticket(0, null, null, Offense.SPEEDING, LocalDateTime.now());
-        Ticket ticket2 = new Ticket(0, null, null, Offense.NO_SEATBELT, LocalDateTime.now());
+        Ticket ticket1 = new Ticket(0, null, null, offence.SPEEDING, LocalDateTime.now());
+        Ticket ticket2 = new Ticket(0, null, null, offence.NO_SEATBELT, LocalDateTime.now());
 
         ticketRepository.save(ticket1);
         ticketRepository.save(ticket2);
@@ -70,8 +70,8 @@ class TicketRepositoryTest {
 
     @Test
     void findByWrongId_throwsExceptionTest() {
-        Ticket ticket1 = new Ticket(0, null, null, Offense.SPEEDING, LocalDateTime.now());
-        Ticket ticket2 = new Ticket(0, null, null, Offense.NO_SEATBELT, LocalDateTime.now());
+        Ticket ticket1 = new Ticket(0, null, null, offence.SPEEDING, LocalDateTime.now());
+        Ticket ticket2 = new Ticket(0, null, null, offence.NO_SEATBELT, LocalDateTime.now());
         ticketRepository.save(ticket1);
         ticketRepository.save(ticket2);
         assertThrows(IllegalArgumentException.class, () -> ticketRepository.findById(7));
@@ -79,8 +79,8 @@ class TicketRepositoryTest {
 
     @Test
     void deleteById_removesTicket() {
-        Ticket ticket1 = new Ticket(0, null, null, Offense.SPEEDING, LocalDateTime.now());
-        Ticket ticket2 = new Ticket(0, null, null, Offense.NO_SEATBELT, LocalDateTime.now());
+        Ticket ticket1 = new Ticket(0, null, null, offence.SPEEDING, LocalDateTime.now());
+        Ticket ticket2 = new Ticket(0, null, null, offence.NO_SEATBELT, LocalDateTime.now());
 
         ticketRepository.save(ticket1);
         ticketRepository.save(ticket2);
@@ -93,8 +93,8 @@ class TicketRepositoryTest {
 
     @Test
     void deleteAll_worksCorrectly() {
-        Ticket ticket1 = new Ticket(0, null, null, Offense.SPEEDING, LocalDateTime.now());
-        Ticket ticket2 = new Ticket(0, null, null, Offense.NO_SEATBELT, LocalDateTime.now());
+        Ticket ticket1 = new Ticket(0, null, null, offence.SPEEDING, LocalDateTime.now());
+        Ticket ticket2 = new Ticket(0, null, null, offence.NO_SEATBELT, LocalDateTime.now());
 
         ticketRepository.save(ticket1);
         ticketRepository.save(ticket2);
@@ -108,8 +108,8 @@ class TicketRepositoryTest {
 
     @Test
     void delete_removesSpecificTicket() {
-        Ticket ticket1 = new Ticket(0, null, null, Offense.SPEEDING, LocalDateTime.now());
-        Ticket ticket2 = new Ticket(0, null, null, Offense.NO_SEATBELT, LocalDateTime.now());
+        Ticket ticket1 = new Ticket(0, null, null, offence.SPEEDING, LocalDateTime.now());
+        Ticket ticket2 = new Ticket(0, null, null, offence.NO_SEATBELT, LocalDateTime.now());
 
         ticketRepository.save(ticket1);
         ticketRepository.save(ticket2);
@@ -123,8 +123,8 @@ class TicketRepositoryTest {
 
     @Test
     void count_returnsCorrectNumber() {
-        Ticket ticket1 = new Ticket(0, null, null, Offense.SPEEDING, LocalDateTime.now());
-        Ticket ticket2 = new Ticket(0, null, null, Offense.NO_SEATBELT, LocalDateTime.now());
+        Ticket ticket1 = new Ticket(0, null, null, offence.SPEEDING, LocalDateTime.now());
+        Ticket ticket2 = new Ticket(0, null, null, offence.NO_SEATBELT, LocalDateTime.now());
         ticketRepository.save(ticket1);
         ticketRepository.save(ticket2);
         assertEquals(2, ticketRepository.count());

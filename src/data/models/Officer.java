@@ -4,11 +4,14 @@ public class Officer {
     private int id;
     private String name;
     private Gender gender;
+    private String email;
 
-    public Officer() {
-        this.id = 0;
-        this.name = null;
-        this.gender = null;
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public int getId() {
@@ -35,16 +38,4 @@ public class Officer {
         this.gender = gender;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Officer officer = (Officer) o;
-        return id == officer.id;
-    }
-
-    @Override
-    public int hashCode() {
-        return id;
-    }
 }

@@ -7,9 +7,17 @@ public class Ticket {
     private int id;
     private Vehicle vehicle;
     private Officer issuedBy;
-    private Offense offense;
-    private LocalDateTime dateIssued;
+    private offence offense;
+    private LocalDateTime dateIssued = LocalDateTime.now();
+    private boolean hasPaid;
 
+    public boolean isHasPaid() {
+        return hasPaid;
+    }
+
+    public void setHasPaid(boolean hasPaid) {
+        this.hasPaid = hasPaid;
+    }
 
     public int getId() {
         return id;
@@ -35,11 +43,11 @@ public class Ticket {
         this.issuedBy = issuedBy;
     }
 
-    public Offense getOffense() {
+    public offence getOffense() {
         return offense;
     }
 
-    public void setOffense(Offense offense) {
+    public void setOffense(offence offense) {
         this.offense = offense;
     }
 
@@ -51,12 +59,6 @@ public class Ticket {
         this.dateIssued = dateIssued;
     }
 
-    public Ticket(int id, Vehicle vehicle, Officer issuedBy, Offense offense, LocalDateTime dateIssued) {
-        this.id = id;
-        this.vehicle = vehicle;
-        this.issuedBy = issuedBy;
-        this.offense = offense;
-        this.dateIssued = dateIssued;
-    }
+
 
 }

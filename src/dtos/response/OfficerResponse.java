@@ -5,16 +5,18 @@ import data.models.Gender;
 public class OfficerResponse {
     private int id;
     private String name;
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     private Gender gender;
+    private String email;
 
-    public OfficerResponse() {
-    }
-
-    public OfficerResponse(int id, String name, Gender gender) {
-        this.id = id;
-        this.name = name;
-        this.gender = gender;
-    }
 
     public int getId() {
         return id;
@@ -39,4 +41,6 @@ public class OfficerResponse {
     public void setGender(Gender gender) {
         this.gender = gender;
     }
+
+
 }

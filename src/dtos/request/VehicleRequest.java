@@ -8,19 +8,32 @@ public class VehicleRequest {
     private String model;
     private Year year;
     private String colour;
-    private String plateNumber;
-    private String chassisNumber;
+    private String ownerName;
+    private String ownerAddress;
+    private String ownerPhone;
 
-    public VehicleRequest() {
+    public String getOwnerName() {
+        return ownerName;
     }
 
-    public VehicleRequest(String name, String model, Year year, String colour, String plateNumber, String chassisNumber) {
-        this.name = name;
-        this.model = model;
-        this.year = year;
-        this.colour = colour;
-        this.plateNumber = plateNumber;
-        this.chassisNumber = chassisNumber;
+    public void setOwnerName(String ownerName) {
+        this.ownerName = ownerName;
+    }
+
+    public String getOwnerAddress() {
+        return ownerAddress;
+    }
+
+    public void setOwnerAddress(String ownerAddress) {
+        this.ownerAddress = ownerAddress;
+    }
+
+    public String getOwnerPhone() {
+        return ownerPhone;
+    }
+
+    public void setOwnerPhone(String ownerPhone) {
+        this.ownerPhone = ownerPhone;
     }
 
     public String getName() {
@@ -55,19 +68,5 @@ public class VehicleRequest {
         this.colour = colour;
     }
 
-    public String getPlateNumber() {
-        return plateNumber;
-    }
 
-    public void setPlateNumber(String plateNumber) {
-        this.plateNumber = plateNumber;
-    }
-
-    public String getChassisNumber() {
-        return chassisNumber;
-    }
-
-    public void setChassisNumber(String chassisNumber) {
-        this.chassisNumber = chassisNumber;
-    }
 }
